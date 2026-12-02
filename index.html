@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <base target="_top">
+    <!--<base target="_top">-->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <title>Promobox Generator</title>
+    <title>Mechanic Box Generator</title>
     <style>
       
         * {
@@ -376,6 +376,16 @@
 </main>
 
 <script>
+    window.addEventListener('error', function (event) {
+        const status = document.getElementById('status');
+    
+        if (status) {
+            status.style.color = 'red';
+            status.textContent =
+                'JavaScript Error: ' + event.message +
+                ' | Line: ' + event.lineno;
+        }
+    });
 
     const $ = id => document.getElementById(id);
 
